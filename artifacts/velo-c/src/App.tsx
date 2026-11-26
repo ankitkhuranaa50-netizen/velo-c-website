@@ -1994,7 +1994,6 @@ export default function App() {
                     style={{ background: 'rgba(59,130,246,0.05)', border: '1px solid rgba(59,130,246,0.2)' }}
                   />
                   <input
-                    type="email"
                     aria-label="Your email" id="vc-email" name="email" type="email" required autoComplete="email" placeholder="Your email (so we can reply)"
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
