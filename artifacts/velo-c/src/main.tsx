@@ -5,6 +5,7 @@ import App from './App';
 
 import './index.css';
 import "./premium.css";
+import "./fix.css";
 
 class AppErrorBoundary extends React.Component<
   { children: React.ReactNode },

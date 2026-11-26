@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://velo-c-website-velo-c.vercel.app/sitemap.xml

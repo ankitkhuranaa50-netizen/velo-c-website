@@ -57,7 +57,7 @@ export default function App() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const marqueeText =
-    '🎮 NVIDIA  |  ⚡ AMD  |  🖥️ MSI  |  🎨 Adobe  |  🎯 Epic Games  |  🎵 Spotify  |  🚀 Tesla  |  💻 ASUS  |  ';
+    ' NVIDIA  |   AMD  |  🖥️ MSI  |  🎨 Adobe  |  🎯 Epic Games  |  🎵 Spotify  |  🚀 Tesla  |  💻 ASUS  |  ';
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -140,7 +140,7 @@ export default function App() {
 
   const categoryData: Record<string, { title: string; items: HubItem[] }> = {
     gaming: {
-      title: '🎮 Gaming APKs & Mods',
+      title: ' Gaming APKs & Mods',
       items: [
         {
           name: "DESCENDERS MOD APK",
@@ -1579,7 +1579,7 @@ export default function App() {
       ],
     },
     editing: {
-      title: '🛠️ AI Editing Tools',
+      title: ' AI Editing Tools',
       items: [
         {
           name: "HYPIC PREMIUM",
@@ -1729,20 +1729,17 @@ export default function App() {
             Velo C
           </span>
           <nav className="hidden sm:flex items-center gap-6">
-            <button
-              onClick={() => document.getElementById('about-section')?.scrollIntoView({ behavior: 'smooth' })}
+            <button type="button" onClick={() => document.getElementById('about-section')?.scrollIntoView({ behavior: 'smooth' })}
               className="text-sm font-semibold text-gray-300 hover:text-blue-400 transition-colors"
             >
               About
             </button>
-            <button
-              onClick={() => openOverlay('contact')}
+            <button type="button" onClick={() => openOverlay('contact')}
               className="text-sm font-semibold text-gray-300 hover:text-blue-400 transition-colors"
             >
               Contact
             </button>
-            <button
-              onClick={() => openOverlay('profile')}
+            <button type="button" onClick={() => openOverlay('profile')}
               className="text-sm font-semibold text-gray-300 hover:text-blue-400 transition-colors"
             >
               Dashboard
@@ -1755,8 +1752,7 @@ export default function App() {
 
           {/* Logged-in user avatar chip */}
           {!loading && user && (
-            <button
-              onClick={() => openOverlay('profile')}
+            <button type="button" onClick={() => openOverlay('profile')}
               className="flex items-center gap-2 rounded-full px-3 py-1.5 transition-all hover:scale-105"
               style={{ background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.25)' }}
             >
@@ -1774,8 +1770,7 @@ export default function App() {
 
           {/* 3-dot menu button */}
           <div className="relative">
-            <button
-              onClick={() => setIsMenuOpen((o) => !o)}
+            <button type="button" onClick={() => setIsMenuOpen((o) => !o)}
               aria-label="Menu"
               aria-expanded={isMenuOpen}
               aria-haspopup="menu"
@@ -1859,8 +1854,7 @@ export default function App() {
               background: activeOverlay === 'explore' ? 'rgba(10,10,15,0.82)' : undefined,
             }}
           >
-            <button
-              onClick={() => setActiveOverlay(null)}
+            <button type="button" onClick={() => setActiveOverlay(null)}
               className={`flex items-center gap-2 font-bold transition-colors ${
                 activeOverlay === 'explore'
                   ? 'text-slate-300 hover:text-[#00ffcc]'
@@ -1927,8 +1921,7 @@ export default function App() {
                     </div>
 
                     {/* Sign-out button */}
-                    <button
-                      onClick={handleMenuLogout}
+                    <button type="button" onClick={handleMenuLogout}
                       className="w-full py-3.5 rounded-2xl font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
                       style={{ background: 'linear-gradient(135deg,#ff6b6b,#a78bfa)' }}
                     >
@@ -1947,8 +1940,7 @@ export default function App() {
                       <h2 className="text-2xl font-extrabold text-gray-900 mb-2">Not Signed In</h2>
                       <p className="text-gray-500">Sign in to view your profile and access exclusive content.</p>
                     </div>
-                    <button
-                      onClick={async () => { await signInWithGoogle(); }}
+                    <button type="button" onClick={async () => { await signInWithGoogle(); }}
                       className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
                       style={{ background: 'linear-gradient(135deg,#00f0ff,#a78bfa)' }}
                     >
@@ -1992,10 +1984,10 @@ export default function App() {
                 </div>
 
                 {/* Feedback / Problem form */}
-                <div className="w-full flex flex-col gap-4">
+                <form className="w-full flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); handleContactSubmit(); }} noValidate>
                   <input
                     type="text"
-                    placeholder="Your name (optional)"
+                    aria-label="Your name" id="vc-name" name="name" autoComplete="name" placeholder="Your name (optional)"
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     className="w-full rounded-2xl px-4 py-3.5 text-gray-200 placeholder-gray-500 outline-none focus:border-blue-500 transition-colors"
@@ -2003,14 +1995,14 @@ export default function App() {
                   />
                   <input
                     type="email"
-                    placeholder="Your email (so we can reply)"
+                    aria-label="Your email" id="vc-email" name="email" type="email" required autoComplete="email" placeholder="Your email (so we can reply)"
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
                     className="w-full rounded-2xl px-4 py-3.5 text-gray-200 placeholder-gray-500 outline-none focus:border-blue-500 transition-colors"
                     style={{ background: 'rgba(59,130,246,0.05)', border: '1px solid rgba(59,130,246,0.2)' }}
                   />
                   <textarea
-                    placeholder="Describe your problem or feedback..."
+                    aria-label="Your message" id="vc-msg" name="message" required placeholder="Describe your problem or feedback..."
                     value={contactMessage}
                     onChange={(e) => setContactMessage(e.target.value)}
                     rows={5}
@@ -2018,13 +2010,13 @@ export default function App() {
                     style={{ background: 'rgba(59,130,246,0.05)', border: '1px solid rgba(59,130,246,0.2)' }}
                   />
                   <button
-                    onClick={handleContactSubmit}
+                    type="submit"
                     className="w-full py-4 rounded-2xl font-extrabold text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
                     style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}
                   >
                     Send Message
                   </button>
-                </div>
+                </form>
 
                 <p className="text-sm text-gray-500 text-center mt-6">
                   You can also message us directly on{' '}
@@ -2061,8 +2053,7 @@ export default function App() {
 
             {/* Header — back button + card name */}
             <div className="flex items-center justify-between mb-6">
-              <button
-                onClick={() => setActiveCategory(null)}
+              <button type="button" onClick={() => setActiveCategory(null)}
                 className="flex items-center gap-2 font-bold text-gray-300 hover:text-blue-400 transition-colors"
               >
                 <span className="text-xl">←</span> Back
@@ -2132,8 +2123,7 @@ export default function App() {
               style={{ background: '#0a0a14' }}
             >
               <div className="max-w-2xl mx-auto px-5 py-6">
-                <button
-                  onClick={() => setSelectedHubItem(null)}
+                <button type="button" onClick={() => setSelectedHubItem(null)}
                   className="flex items-center gap-2 font-bold text-gray-300 hover:text-blue-400 transition-colors mb-6"
                 >
                   <span className="text-xl">←</span> Back
@@ -2173,8 +2163,7 @@ export default function App() {
                   </p>
                 </div>
                 )}
-                <button
-                  onClick={() =>
+                <button type="button" onClick={() =>
                     selectedHubItem.downloadUrl
                       ? openDownload(selectedHubItem.downloadUrl)
                       : setToast('Download will be available once this item is fully added.')
@@ -2267,9 +2256,8 @@ export default function App() {
               </p>
 
               <div className="hero-fade-4 flex flex-wrap items-center justify-center gap-4">
-                <button
-                  onClick={() => setToast('🔒 Explore page is locked for now — coming soon!')}
-                  className="px-9 py-4 rounded-full font-extrabold text-white text-lg transition-all hover:scale-105 active:scale-95 flex items-center gap-2 opacity-70"
+                <button type="button" onClick={() => setToast('🔒 Explore page is locked for now — coming soon!')}
+                  className="px-9 py-4 rounded-full font-extrabold text-white text-lg transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
                   style={{
                     background: 'linear-gradient(135deg, #4b5563, #374151)',
                   }}
@@ -2289,7 +2277,7 @@ export default function App() {
                   <div className="text-xs text-gray-500 uppercase tracking-wide">User Rating</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-extrabold text-white">120+</div>
+                  <div className="text-2xl font-extrabold text-white">150+</div>
                   <div className="text-xs text-gray-500 uppercase tracking-wide">Premium Tools</div>
                 </div>
               </div>
@@ -2330,32 +2318,32 @@ export default function App() {
           <p className="text-center text-gray-400 mb-12">Select a category and get high-speed secure downloads.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <CategoryCard
-              emoji="🎮"
+              emoji=""
               title="Gaming APKs & Mods"
               description="GFX tools, FPS configs, gaming setups and performance boosters."
               buttonLabel="Open Gaming Hub"
               onClick={() => openCategoryHub('gaming')}
             />
             <CategoryCard
-              emoji="🛠️"
+              emoji=""
               title="AI Editing Tools"
               description="Best free video and photo editing apps."
               buttonLabel="Open Editing Hub"
               onClick={() => openCategoryHub('editing')}
             />
             <CategoryCard
-              emoji="🎬"
+              emoji=""
               title="Video Resources"
               description="High-quality video assets, sound effects and creator resources."
               buttonLabel="Open Video Hub"
-              onClick={() => handleCardClick('🎬 Video Resources')}
+              onClick={() => handleCardClick(' Video Resources')}
             />
             <CategoryCard
-              emoji="💎"
+              emoji=""
               title="Premium Packs"
               description="Exclusive premium packs and bundles for creators and gamers."
               buttonLabel="Open Premium Hub"
-              onClick={() => handleCardClick('💎 Premium Packs')}
+              onClick={() => handleCardClick(' Premium Packs')}
             />
           </div>
         </section>
@@ -2366,9 +2354,7 @@ export default function App() {
             <div
               className="w-20 h-20 rounded-3xl flex items-center justify-center text-4xl shadow-lg"
               style={{ background: 'rgba(59,130,246,0.1)', border: '2px solid rgba(59,130,246,0.3)' }}
-            >
-              ⚡
-            </div>
+            ></div>
             <h2
               className="text-3xl font-extrabold"
               style={{
@@ -2412,7 +2398,7 @@ export default function App() {
             </section>
 
             <section className="space-y-2">
-              <h3 className="text-lg font-extrabold text-white">🎮 What We Offer</h3>
+              <h3 className="text-lg font-extrabold text-white"> What We Offer</h3>
               <p className="text-gray-400 leading-relaxed">
                 Velo C is organized around four pillars. First, <strong className="text-gray-200">Gaming APKs &amp; Mods</strong> —
                 GFX tools, FPS configs, sensitivity setups, and performance boosters for titles
@@ -2603,7 +2589,7 @@ export default function App() {
             </div>
 
             <div className="vc-contact-card relative max-w-2xl mx-auto rounded-3xl p-6 md:p-10">
-              <div className="vc-fields flex flex-col gap-4">
+              <form className="vc-fields flex flex-col gap-4" onSubmit={handleContactSubmit} noValidate>
                 <input
                   type="text"
                   placeholder="Your name (optional)"
@@ -2625,13 +2611,12 @@ export default function App() {
                   rows={5}
                   className="vc-field w-full rounded-2xl px-4 py-3.5 outline-none resize-none"
                 />
-                <button
-                  onClick={handleContactSubmit}
+                <button type="button" onClick={handleContactSubmit}
                   className="vc-send w-full py-4 rounded-2xl font-extrabold"
                 >
                   Send Message
                 </button>
-              </div>
+              </form>
 
               <p className="text-sm text-gray-500 text-center mt-6">
                 You can also message us directly on{' '}
@@ -2651,7 +2636,7 @@ export default function App() {
         {/* SECTION 6 — TRUSTED COMPANIES MARQUEE */}
         <section className="w-full overflow-hidden py-16 border-y" style={{ background: '#0a0a0d', borderColor: 'rgba(255,255,255,0.08)' }}>
           <h3 className="text-2xl font-bold text-center text-white mb-12">
-            🏆 Trusted by Global Companies
+            Trusted by Global Companies
           </h3>
           <div className="relative w-full flex whitespace-nowrap overflow-hidden mask-fade-edges">
             <div className="animate-marquee flex">
@@ -2733,10 +2718,10 @@ export default function App() {
             <p className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: '#9ca3af' }}>Quick Links</p>
             <div className="flex flex-col gap-1.5">
               {[
-                { label: 'Terms of Service', href: '#' },
-                { label: 'Privacy Policy',   href: '#' },
-                { label: 'Contact',          href: '#' },
-                { label: 'About',            href: '#' },
+                { label: 'Terms of Service', href: "/terms" },
+                { label: 'Privacy Policy',   href: "/privacy" },
+                { label: 'Contact',          href: "#contact-section" },
+                { label: 'About',            href: "#about-section" },
               ].map((link) => (
                 <a
                   key={link.label}
@@ -2781,7 +2766,7 @@ export default function App() {
                 <span className="font-bold text-white tracking-wide text-sm">Velo AI</span>
                 <span className="w-2 h-2 rounded-full bg-[#00f0ff] animate-pulse" title="Online" />
               </div>
-              <button onClick={() => setIsChatOpen(false)} className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform">
+              <button type="button" onClick={() => setIsChatOpen(false)} className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform">
                 <FaTimes size={16} />
               </button>
             </div>
@@ -2839,8 +2824,7 @@ export default function App() {
                 onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(0,240,255,0.6)'; e.currentTarget.style.boxShadow = '0 0 12px rgba(0,240,255,0.15)'; }}
                 onBlur={(e) => { e.currentTarget.style.borderColor = 'rgba(0,240,255,0.25)'; e.currentTarget.style.boxShadow = 'none'; }}
               />
-              <button
-                onClick={sendMessage}
+              <button type="button" onClick={sendMessage}
                 disabled={!inputValue.trim() || isTyping}
                 className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all hover:scale-110 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
                 style={{ background: 'linear-gradient(135deg, #00f0ff, #a78bfa)' }}
@@ -2852,8 +2836,7 @@ export default function App() {
         )}
 
         {/* Floating toggle button */}
-        <button
-          onClick={() => setIsChatOpen(!isChatOpen)}
+        <button type="button" onClick={() => setIsChatOpen(!isChatOpen)}
           aria-label="Toggle Velo AI Chat"
           className="w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
           style={{
@@ -3289,8 +3272,7 @@ function DropdownItem({
   accent?: boolean;
 }) {
   return (
-    <button
-      onClick={onClick}
+    <button type="button" onClick={onClick}
       className="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-left transition-all hover:bg-[rgba(0,240,255,0.08)] active:bg-[rgba(0,240,255,0.15)]"
       style={{ color: accent ? '#00b8cc' : '#374151' }}
     >
@@ -3375,8 +3357,7 @@ function CategoryCard({
       <p className="text-sm text-gray-400 leading-relaxed -mt-2">{description}</p>
 
       <div className="w-full mt-2">
-        <button
-          onClick={onClick}
+        <button type="button" onClick={onClick}
           className="w-full py-2.5 rounded-xl font-bold text-white text-sm transition-all hover:scale-[1.02] active:scale-95"
           style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}
         >
