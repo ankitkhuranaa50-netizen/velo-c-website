@@ -408,3 +408,5 @@ img, svg, canvas{ max-width:100%; }
     transition-duration:.001ms !important;
   }
 }
+
+div.fixed.bottom-6.right-6.z-40{display:none!important}
